@@ -35,6 +35,25 @@ function prewarmReading() {
   import('./data/reading').then(({ prewarmReadingIndex }) => prewarmReadingIndex())
 }
 
+// 空闲时预加载常用工具页 chunk：点击导航时零等待直接渲染。
+// 各页面 chunk 60~100KB、gzip 后约 20KB，批量预取代价小；
+// 不预加载 Dub/Meeting/Works/ReadingDetail（重页面或低频，按需加载）。
+function prewarmPages() {
+  const warm = () => {
+    void import('./pages/Verse')
+    void import('./pages/Todo')
+    void import('./pages/Pomodoro')
+    void import('./pages/Workdays')
+    void import('./pages/More')
+    void import('./pages/Quiz')
+  }
+  if (typeof window.requestIdleCallback === 'function') {
+    window.requestIdleCallback(() => warm(), { timeout: 4000 })
+  } else {
+    setTimeout(warm, 2500)
+  }
+}
+
 function App() {
   const location = useLocation()
   const navigate = useNavigate()
@@ -88,3 +107,4 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
 initDubConfig()
 initMeetingConfig()
 prewarmReading()
+prewarmPages()
