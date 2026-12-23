@@ -1,4 +1,4 @@
 {
-  "asrApiBase": "https://christu.bid:10085",
+  "asrApiBase": "https://christu.bid",
   "aiApiBase": "http://localhost:8080/api"
 }
